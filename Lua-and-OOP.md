@@ -1,34 +1,30 @@
-_(This article presumes readers have a basic knowledge on Lua. And to understand the last part, "Design and Implementation", a good Lua knowledge is required and some knowledge on Python OOP is a plus.)_
+_Readers are assumed to have a basic knowledage on Lua. To get a deeper understanding on implementation, a good Lua knowledge and Python OOP is required._
 
-# Index #
-
-
-Why Lua Class Lib? Why Lua? Why OOP? Just for fun, relax! Let's take an interesting tour to OOP in Lua.
-
-# A Long Story About OOP in Lua #
-Lua is cool! "But it lacks for full support for OOP!" you may argue that. Sure, I agree with you, if your standard for OOP is just a 'class' key word or something alike, which may disappoint you when you do a full search of that word in Lua official document and only find something totally unrelated! The fact is exactly that. However, there's more.
+# A Question About OOP in Lua #
+"Lua is cool, but it seems it lacks good support of OOP. At least, I don't see even a class keyword or something alike." you may think that. But I could only partially agree. To be OO or not, it doesn't depend on a class keyword. But if you insist on a keyword. Let me show you how easy it is to get one just by some plain Lua code. After all, it's only a piece of small cake for a powerful programming language like Lua. And at last you may reach the essence, or a deeper understanding to the question: what is OOP on earth?
 
 ## Object ##
-Let's drop those superficial forms of OOP and be after its essence: what on earth an object is? In concept, it's just something that has status and behavior. In implementation, an object's status is usually kept in some properties on it, and its behavior is usually defined by some methods on it. That's it!
+First question: what is an object on earth? In concept, it's just something that has status and behavior. In implementation, it's something that has properties and methods.
 
-According to that definition, a Lua table is just a good implementation of that OO concept:
+According to that, a Lua table is just a good example of an object:
 ```
 t = {}                                           --t is an object
-t.status = 100                                   --t has some property
-t.method = function(self) print self.status end  --also some method
+t.status = 100                                   --t has a property
+t.method = function(self) print self.status end  --and a method
 ```
 
 ## Class ##
-"But what about the class?" you may ask. Good question! But first let's make it clear: what on earth does a 'class' mean? In concept, it simply means a category: objects in the same category have something in common. In implementation, it usually means some way to create an object of a category.
+"Then what is the definition of class?" In concept, it's just an abstraction for things that have something in common. Say, fruit is an abstraction of something that can be eaten, like apple and pear. In programming implementation, it _usually_(but not necessarily) means a way to define/create objects with properties and methods in common.
 
-According to that definition, the object t in above code does have a class: an anonymous category in concept. You can create another object in that conceptual 'class' as:
+According to that, you can create another object in the same class as above _t_:
 ```
-t2 = {}                                           --t2 is another object of the same 'class' as t
-t2.status = 101                                   --t2 has a different status
+t2 = {}
+t2.status = 101                                   --t2 has the same property "status" as t
 t2.method = function(self) print self.status end  --and the same method
 ```
+Here objects t2 and t, both having the same property and methods, are in the same _conceptual_ class. Although it's not explicitly defined in code, the class does exist.
 
-Or, make the code reusable:
+Of course, we can make it easier to create objects in the same class:
 ```
 function createA(status)
     local o = {}
