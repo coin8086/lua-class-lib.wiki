@@ -42,9 +42,9 @@ An exception will be raised if an invalid name is used.
 
 **Return**
 
-A [Class Closure](APIReference#Class_Closure.md)
+A **Class Closure**
 
-In fact, calling _class_ doesn't really define a class, but only do halfway by returning a closure. The closure takes a single table argument, which is the class definition body, and defines a [Class Object](APIReference#Class_Object.md) finally. See [Class Closure](APIReference#Class_Closure.md) for details.
+In fact, calling _class_ doesn't really define a class, but only do halfway by returning a closure. The closure takes a single table argument, which is the class definition body, and defines a _Class Object_ finally. See _Class Closure_ for details.
 
 
 # _Class Closure_ #
@@ -54,7 +54,7 @@ closure
 
 **Summary**
 
-A halfway class definition closure, returned by a _[class](APIReference#class.md)_ call. It takes a single table argument as a class definition body, and defines a [Class Object](APIReference#Class_Object.md) in the environment of the previous _[class](APIReference#class.md)_ call. The [Class Object](APIReference#Class_Object.md) is also returned.
+A halfway class definition closure, returned by a _class_ call. It takes a single table argument as a class definition body, and defines a _Class Object_ in the environment of the previous _class_ call. The _Class Object_ is also returned.
 
 **Sample Code**
 
@@ -76,7 +76,7 @@ class 'MyClass1'
 --in the environment of the function calling "class 'MyClass1'"
 ```
 
-class 'MyClass1' returns a Class Closure, which takes a following table as an argument and defines a [Class Object](APIReference#Class_Object.md) bound to variable MyClass1 in the environment of the function that calls _[class](APIReference#class.md)_.
+class 'MyClass1' returns a Class Closure, which takes a following table as an argument and defines a _Class Object_ bound to variable MyClass1 in the environment of the function that calls _class_.
 
 **Parameters**
 
@@ -86,7 +86,7 @@ Class members, such as initializer and methods, as well as attributes, go in the
 
 **Return**
 
-A [Class Object](APIReference#Class_Object.md)
+A _Class Object_
 
 # _Class Object_ #
 
@@ -96,7 +96,7 @@ table
 
 **Summary**
 
-A table defined by a [Class Closure](APIReference#Class_Closure.md) call. In fact, it's exactly the same table that is passed as an argument to the [Class Closure](APIReference#Class_Closure.md) call, but with a metatable set by Lua Class lib, which makes it be able to be called as a constructor to create new objects of the class.
+A table defined by a _Class Closure_ call. In fact, it's exactly the same table that is passed as an argument to the _Class Closure_ call, but with a metatable set by Lua Class lib, which makes it be able to be called as a constructor to create new objects of the class.
 
 **Sample Code**
 
@@ -149,9 +149,9 @@ assert(!isInstanceOf(a, B))
 
 **Parameters**
   * an instance
-  * a [Class Object](APIReference#Class_Object.md)
+  * a _Class Object_
 
-An exception will be raised when an instance or [Class Object](APIReference#Class_Object.md) argument is invalid.
+An exception will be raised when an instance or _Class Object_ argument is invalid.
 
 **Return**
 
@@ -165,7 +165,7 @@ function
 
 **Summary**
 
-Get the [Class Object](APIReference#Class_Object.md) of an instance.
+Get the _Class Object_ of an instance.
 
 **Sample Code**
 
@@ -182,7 +182,7 @@ an instance
 
 **Return**
 
-The [Class Object](APIReference#Class_Object.md) of an instance
+The _Class Object_ of an instance
 
 # getBaseClasses #
 
@@ -192,7 +192,7 @@ function
 
 **Summary**
 
-Get the base classes's [Class Object](APIReference#Class_Object.md) of a subclass.
+Get the base classes's _Class Object_ of a subclass.
 
 **Sample Code**
 
@@ -208,8 +208,8 @@ assert(#bases == 2)
 
 **Parameters**
 
-A [Class Object](APIReference#Class_Object.md)
+A _Class Object_
 
 **Return**
 
-An array of base classes's [Class Object](APIReference#Class_Object.md), in the order that they're inherited in a subclass. It's empty when a class has no base class.
+An array of base classes's _Class Object_, in the order that they're inherited in a subclass. It's empty when a class has no base class.
