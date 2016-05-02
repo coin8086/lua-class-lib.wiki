@@ -1,7 +1,7 @@
 _Readers are assumed to have a basic knowledage on Lua. To get a deeper understanding on implementation, a good Lua knowledge and Python OOP is required._
 
-# A Question About OOP in Lua #
-"Lua is cool, but it seems it lacks good support of OOP. At least, I don't see even a class keyword or something alike." you may think that. But I could only partially agree. To be OO or not, it doesn't depend on a class keyword. But if you insist on a keyword. Let me show you how easy it is to get one just by some plain Lua code. After all, it's only a piece of small cake for a powerful programming language like Lua. And at last you may reach the essence, or a deeper understanding to the question: what is OOP on earth?
+# Questions About OOP #
+"Lua is cool, but it seems it lacks good support of OOP. At least, I don't see even a class keyword or something alike." you may think that. But I could only partially agree. To be OO or not, it doesn't depend on a class keyword. But if you insist on a keyword. Let me show you how easy it is to get one just by some plain Lua code. After all, it's only a piece of small cake for a powerful programming language like Lua. 
 
 ## Object ##
 First question: what is an object on earth? In concept, it's just something that has status and behavior. In implementation, it's something that has properties and methods.
@@ -38,9 +38,11 @@ t2 = createA(101)
 ```
 
 ## Inheritance ##
-"But what about inheritance?" Again, let's first make the concept clear: what's inheritance? In concept, it means some relationship among classes: class A inheriting class B usually means A has something in common with B, and thus objects of class A behave much like those of class B. In implementation, it usually means some code organization.
+"So what about inheritance?" Unlike object and class, it's a pure conceptual abstraction in programming
 
-Having that in mind, we can say t3 in the following code has a conceptual class which inherits t2's:
+It means some relationship between two classes: class A inheriting class B means objects of class A have properties and methods like objects of class B, and usually with additional properties and methods that those of class B don't have.
+
+Having that in mind, we can say t3 in the following code is of a conceptual class that inherits t2's class:
 ```
 t3 = {}                                           
 t3.status = 10000                                 
@@ -49,7 +51,7 @@ t3.anotherStatus = 'hello'
 t3.anotherMethod = function(self, n) self.status = self.status + n end
 ```
 
-We can make the code reusable as:
+Of course, we could make the inheritance code easier for reuse:
 ```
 function createB(status, anotherStatus)
     local o = createA(status)
@@ -60,13 +62,15 @@ end
 t3 = createB(10000, 'hello')
 ```
 
-That's most of the story about OOP in Lua. Not so appealing? I know you want more. See the next!
+All of the code above is trivial, but the point is you get the essence of OO in programming language in general. Once you get the point, you are open to the gateway to a new world, and you won't be confused by external looks of all kinds of OO in various languages. 
+
+Besides the OO concept in essence, I'd also like to show you how to do it "magically" in Lua.
 
 # Lua Class Lib #
-"But I want a more good-looking way for OOP in Lua, such as XXX language, it's more friendly." I heard your complains, and I guess your XXX language usually refers to such as C++, C#, Java, or Python, etc. OK, Lua Class lib comes to your rescue!
+"But I want a more intuitive way to do OOP in Lua, just like other languages do, say Python." I heard your complains. OK, Lua Class lib comes to your rescue!
 
 ## First Look ##
-Here is a first look:
+
 ```
 require 'cls'   --import Lua Class Lib
 
@@ -128,20 +132,20 @@ assert(isInstanceOf(c, B))
 assert(isInstanceOf(c, C))
 ```
 
-The _class_ in above code is really a user defined function to do all the magic, and it's not a keyword in the language! Really cool, isn't it? Thanks to the power of the Lua language, it's not too hard to achieve this. (For details of the _class_ function and other APIs see https://github.com/coin8086/lua-class-lib/wiki/API-Reference)
+The _class_ in above code is really a user defined function to do all the magic, and it's not a keyword in the language in fact! Really cool, isn't it? Thanks to the power of the Lua language, it's not too hard to achieve that. (For details of the _class_ function and other APIs see https://github.com/coin8086/lua-class-lib/wiki/API-Reference)
 
-I guess you're eager to know how, but before we move on, I suggest you download the lib and have a look at its source. Believe it or not: it's surprisingly short(no more than 100 lines totally, including comments and empty lines)! Let's say it again: Lua is cool!
+I guess you're eager to know how, but before we move on, I suggest you download the lib and have a look at its source. Believe it or not: it's surprisingly short(no more than 100 lines totally, including comments and empty lines)! Lua is cool!
 
 ## Design and Implementation ##
-Lua doesn't provide a class keyword and something alike as in other OO languages do, but Lua grants you much power to shape your own OO system. The Lua Class Lib is just an example on how you can shape it. And it's also supposed to give you an idea about how you can use the powerful language.
+Lua doesn't provide a class keyword like other OO languages do, but it gives you the power to shape your own OO system. The Lua Class Lib is just an example. 
 
-The lib is inspired by and modeled on Python OOP(Although the two languages are quite different, it doesn't matter when we come to the essence of OOP). The general design principles are:
-  * A class is a table of attributes and methods, which is shared by all its instances, as well as derived classes.
-  * An instance is a table of attributes and methods, with access to its class's members.
-  * When referencing a member of an instance, the member is first looked up in the instance, then its class, and the first find is returned.
-  * When assigning to a member of an instance, the member is always stored in the instance.
-  * The class definition and instantiation 'grammar' should be intuitive and simple.
-  * Keep all simple.
+The lib is inspired by and modeled on Python OOP(Although the two languages are quite different, it doesn't matter when we come to the essence of OOP). The general design points are:
+  * A class is a table of properties and methods, which is shared by all of its objects, and derived classes.
+  * An object is a table of properties and methods, which can come from its class(and thus ancestors when considering inheritance), or defined on the object directly.
+  * When referencing a member(property/method) of an object, the member is first looked up in the object, then its class(ancestors). The first one found is returned.
+  * When assigning to a member(property/method) to an object, the member is always stored in the object.
+  * The class definition and instantiation syntax should be intuitive.
+  * Keep it simple.
 
 Here is the code behind the scenes:
 ```
@@ -192,9 +196,6 @@ function class(name)
     end
 end
 ```
+Short yet effective.
 
-The code is short, but delicate, deserving a good read.
-
-Note that it just demonstrates a minimal(possibly adequate) OO system's implementation, and there's always room to improve and extend. However, before you extend it, ask yourself "Do I really require that extension?" and "Will the extension make the whole system too complicated?" Have fun!
-
-Sorry I can't say more, for the reason of time. But after all, the code itself speaks.
+Note that it's just a demo OO implementation for Lua, there's always space to improve and extend to meet your requirements. However, do not over-complicate your system by such extension. After all, OO is just a method, neither the only one nor the perfect one, to help you code. Do right thing, not only do things right.
