@@ -3,55 +3,61 @@
 
 # class #
 **Type**
-> function
+
+function
 
 **Summary**
-> Define a class in the environment of the calling function.
 
-**Examples**
-> 
+Define a class in the environment of the calling function.
+
+**Sample Code**
+
 ```
 class 'myclass1' ...
 class 'myclass2: parent1, parent2' ...
 ```
 
 **Parameters**
-  * A single string containing a name list
 
-> To define a class without a parent, put a single class name in the list, like
+A single string containing a name list
+
+To define a class without a parent, put a single class name in the list, like
 ```
 'myclass'
 ```
 
-> To inherit from other classes, list these classes' names after a '**:**' following the class name, separated by '**,**', like
+To inherit from other classes, list these classes' names after a '**:**' following the class name, separated by '**,**', like
 ```
 'subclass: parent1, parent2'
 ```
-> Spaces before/after ':' and ',' will be trimed.
+Spaces before/after ':' and ',' will be trimed.
 
-> _Note: The base classes **must** be 'visible' at the point that a subclass is defining, or an exception will be raised._
+_Note: The base classes **must** be 'visible' at the point that a subclass is defining, or an exception will be raised._
 
-> A valid class name starts with a letter followed by zero or more characters of letter, number and underscore '`_`'. It has the following pattern
+A valid class name starts with a letter followed by zero or more characters of letter, number and underscore '`_`'. It has the following pattern
 ```
 '[a-zA-Z][a-zA-Z0-9_]*'
 ```
-> An exception will be raised if an invalid name is used.
+An exception will be raised if an invalid name is used.
 
 **Return**
-  * A [Class Closure](APIReference#Class_Closure.md)
 
-> In fact, calling _class_ doesn't really define a class, but only do halfway by returning a closure. The closure takes a single table argument, which is the class definition body, and defines a [Class Object](APIReference#Class_Object.md) finally. See [Class Closure](APIReference#Class_Closure.md) for details.
+A [Class Closure](APIReference#Class_Closure.md)
+
+In fact, calling _class_ doesn't really define a class, but only do halfway by returning a closure. The closure takes a single table argument, which is the class definition body, and defines a [Class Object](APIReference#Class_Object.md) finally. See [Class Closure](APIReference#Class_Closure.md) for details.
 
 
 # _Class Closure_ #
 **Type**
-> closure
+
+closure
 
 **Summary**
-> A halfway class definition closure, returned by a _[class](APIReference#class.md)_ call. It takes a single table argument as a class definition body, and defines a [Class Object](APIReference#Class_Object.md) in the environment of the previous _[class](APIReference#class.md)_ call. The [Class Object](APIReference#Class_Object.md) is also returned.
 
-**Examples**
-> 
+A halfway class definition closure, returned by a _[class](APIReference#class.md)_ call. It takes a single table argument as a class definition body, and defines a [Class Object](APIReference#Class_Object.md) in the environment of the previous _[class](APIReference#class.md)_ call. The [Class Object](APIReference#Class_Object.md) is also returned.
+
+**Sample Code**
+
 ```
 class 'MyClass1' 
 {
@@ -70,26 +76,30 @@ class 'MyClass1'
 --in the environment of the function calling "class 'MyClass1'"
 ```
 
-> class 'MyClass1' returns a Class Closure, which takes a following table as an argument and defines a [Class Object](APIReference#Class_Object.md) bound to variable MyClass1 in the environment of the function that calls _[class](APIReference#class.md)_.
+class 'MyClass1' returns a Class Closure, which takes a following table as an argument and defines a [Class Object](APIReference#Class_Object.md) bound to variable MyClass1 in the environment of the function that calls _[class](APIReference#class.md)_.
 
 **Parameters**
-  * A single table as a class definition body
 
-> Class members, such as initializer and methods, as well as attributes, go in the table.
+A single table as a class definition body
+
+Class members, such as initializer and methods, as well as attributes, go in the table.
 
 **Return**
-  * A [Class Object](APIReference#Class_Object.md)
+
+A [Class Object](APIReference#Class_Object.md)
 
 # _Class Object_ #
 
 **Type**
-> table
+
+table
 
 **Summary**
-> A table defined by a [Class Closure](APIReference#Class_Closure.md) call. In fact, it's exactly the same table that is passed as an argument to the [Class Closure](APIReference#Class_Closure.md) call, but with a metatable set by Lua Class lib, which makes it be able to be called as a constructor to create new objects of the class.
 
-**Examples**
-> 
+A table defined by a [Class Closure](APIReference#Class_Closure.md) call. In fact, it's exactly the same table that is passed as an argument to the [Class Closure](APIReference#Class_Closure.md) call, but with a metatable set by Lua Class lib, which makes it be able to be called as a constructor to create new objects of the class.
+
+**Sample Code**
+
 ```
 class 'MyClass1' 
 {
@@ -108,22 +118,25 @@ assert(type(MyClass1.__init__) == 'function')
 ```
 
 **Parameters**
-> When called as a constructor, a Class Object internally calls the `__init__` function defined by user, passing a class instance as the first argument along with all arguments passed to it, and returns a new instance. If no `__init__` is defined, it ignores any arguments and just returns a new instance.
+
+When called as a constructor, a Class Object internally calls the `__init__` function defined by user, passing a class instance as the first argument along with all arguments passed to it, and returns a new instance. If no `__init__` is defined, it ignores any arguments and just returns a new instance.
 
 **Return**
-> A class instance
 
+A class instance
 
 # isInstanceOf #
 
 **Type**
-> function
+
+function
 
 **Summary**
-> Determine whether an object is an instance of a class or a derived one of that class.
 
-**Examples**
-> 
+Determine whether an object is an instance of a class or a derived one of that class.
+
+**Sample Code**
+
 ```
 class 'A' ...
 class 'B: A' ...
@@ -138,21 +151,24 @@ assert(!isInstanceOf(a, B))
   * an instance
   * a [Class Object](APIReference#Class_Object.md)
 
-> An exception will be raised when an instance or [Class Object](APIReference#Class_Object.md) argument is invalid.
+An exception will be raised when an instance or [Class Object](APIReference#Class_Object.md) argument is invalid.
 
 **Return**
-  * true or false
+
+true or false
 
 # getClass #
 
 **Type**
-> function
+
+function
 
 **Summary**
-> Get the [Class Object](APIReference#Class_Object.md) of an instance.
 
-**Examples**
-> 
+Get the [Class Object](APIReference#Class_Object.md) of an instance.
+
+**Sample Code**
+
 ```
 class 'A' ...
 o = A()
@@ -161,21 +177,25 @@ assert(C == A)
 ```
 
 **Parameters**
-  * an instance
+
+an instance
 
 **Return**
-  * The [Class Object](APIReference#Class_Object.md) of an instance
+
+The [Class Object](APIReference#Class_Object.md) of an instance
 
 # getBaseClasses #
 
 **Type**
-> function
+
+function
 
 **Summary**
-> Get the base classes's [Class Object](APIReference#Class_Object.md) of a subclass.
 
-**Examples**
-> 
+Get the base classes's [Class Object](APIReference#Class_Object.md) of a subclass.
+
+**Sample Code**
+
 ```
 class 'A' ...
 class 'B' ...
@@ -187,7 +207,9 @@ assert(#bases == 2)
 ```
 
 **Parameters**
-  * a [Class Object](APIReference#Class_Object.md)
+
+A [Class Object](APIReference#Class_Object.md)
 
 **Return**
-  * An array of base classes's [Class Object](APIReference#Class_Object.md), in the order that they're inherited in a subclass. It's empty when a class has no base class.
+
+An array of base classes's [Class Object](APIReference#Class_Object.md), in the order that they're inherited in a subclass. It's empty when a class has no base class.
