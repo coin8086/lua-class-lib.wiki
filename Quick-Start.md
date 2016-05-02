@@ -71,4 +71,4 @@ My worker id is 1.
 ```
 
 # Next #
-See http://code.google.com/p/lua-class-lib/wiki/APIReference for API details, and http://code.google.com/p/lua-class-lib/wiki/Lua_OOP_LuaClassLib for a more deep analysis on OOP in Lua.
+See https://github.com/coin8086/lua-class-lib/wiki/API-Reference for API details, and https://github.com/coin8086/lua-class-lib/wiki/Lua-and-OOP for a deeper view on OOP in Lua.
