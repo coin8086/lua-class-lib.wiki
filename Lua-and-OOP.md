@@ -1,4 +1,4 @@
-_Readers are assumed to have a basic knowledage on Lua. To get a deeper understanding on implementation, a good Lua knowledge and Python OOP is required._
+_Readers are assumed to have a basic knowledage on Lua. To get a deeper understanding on implementation, a good Lua knowledge and Python OOP is a big plus._
 
 # Questions About OOP #
 "Lua is cool, but it seems it lacks good support of OOP. At least, I don't see even a class keyword or something alike." you may think that. But I could only partially agree. To be OO or not, it doesn't depend on a class keyword. But if you insist on a keyword. Let me show you how easy it is to get one just by some plain Lua code. After all, it's only a piece of small cake for a powerful programming language like Lua. 
